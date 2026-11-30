@@ -1,0 +1,6 @@
+# PyTorch with CUDA: install the build that matches your driver from https://pytorch.org
+torch>=2.1
+numpy
+pandas
+scipy
+sgfmill

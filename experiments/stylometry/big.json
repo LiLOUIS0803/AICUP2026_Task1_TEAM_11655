@@ -1,0 +1,31 @@
+{
+  "seed": 20261103,
+  "source_db": "experiments/strength/results/first/data.sqlite",
+  "final_plan": "experiments/stylometry/results/scale400/plan.json",
+  "exclude_manifests": ["experiments/stylometry/results/pilot1/manifest.json", "experiments/stylometry/results/action_pilot1/manifest.json"],
+  "output_dir": "experiments/stylometry/results/big1",
+  "validation_per_rank": 20,
+  "reference_games": 100,
+  "query_games": [5, 10, 15, 20],
+  "min_train_games": 4,
+  "max_decisions": 128,
+  "fallback_rules": "chinese",
+  "chunk_games": 2000,
+  "workers": 12,
+  "device": "cuda",
+  "rank_weight_grid": [0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12],
+  "defaults": {"width": 128, "heads": 4, "layers": 2, "embedding": 128, "dropout": 0.1,
+               "players_per_batch": 64, "games_per_player": 4, "learning_rate": 0.001, "weight_decay": 0.01,
+               "warmup": 500, "steps": 12000, "validate_every": 1000,
+               "ce_weight": 1.0, "classifier_scale": 16, "rank_weight": 0},
+  "arms": {
+    "legacy12": {"decisions": "legacy", "pool_bins": [0, 32, 64]},
+    "prefix32": {"decisions": 32, "pool_bins": [0, 8, 16]},
+    "prefix64": {"decisions": 64, "pool_bins": [0, 16, 32]},
+    "prefix128": {"decisions": 128, "pool_bins": [0, 32, 64]},
+    "prefix32_rank": {"decisions": 32, "pool_bins": [0, 8, 16], "rank_weight": 0.3},
+    "prefix32_cand": {"decisions": 32, "pool_bins": [0, 8, 16], "include_references": true},
+    "prefix32_cand16": {"decisions": 32, "pool_bins": [0, 8, 16], "include_references": true, "reference_players_per_batch": 16},
+    "official_cand": {"decisions": 32, "pool_bins": [0, 8, 16], "include_references": true, "official_candidates": "experiments/stylometry/results/big1/official_tokens.npz"}
+  }
+}

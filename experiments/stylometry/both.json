@@ -1,0 +1,92 @@
+{
+  "seed": 20261111,
+  "source_db": "experiments/strength/results/first/data.sqlite",
+  "held_out": {
+    "validation": {
+      "plan": "experiments/stylometry/results/big1/plan.json",
+      "key": "validation"
+    },
+    "final": {
+      "plan": "experiments/stylometry/results/scale400/plan.json",
+      "key": "players"
+    }
+  },
+  "exclude_manifests": [
+    "experiments/stylometry/results/pilot1/manifest.json",
+    "experiments/stylometry/results/action_pilot1/manifest.json"
+  ],
+  "output_dir": "experiments/stylometry/results/both1",
+  "candidate_games": 10,
+  "question_sizes": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "min_train_games": 4,
+  "max_decisions": 64,
+  "fallback_rules": "chinese",
+  "chunk_games": 4000,
+  "workers": 12,
+  "device": "cuda",
+  "select_method": "knn2+centroid",
+  "defaults": {
+    "width": 128,
+    "heads": 4,
+    "layers": 2,
+    "embedding": 128,
+    "dropout": 0.1,
+    "players_per_batch": 64,
+    "games_per_player": 4,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "warmup": 500,
+    "steps": 12000,
+    "validate_every": 1000,
+    "ce_weight": 1.0,
+    "classifier_scale": 16
+  },
+  "arms": {
+    "both32": {
+      "decisions": 32,
+      "pool_bins": [
+        0,
+        8,
+        16
+      ],
+      "color": true
+    },
+    "both32_opp": {
+      "decisions": 32,
+      "pool_bins": [
+        0,
+        8,
+        16
+      ],
+      "color": true,
+      "previous_white": true
+    },
+    "both32_opp_long": {
+      "decisions": 32,
+      "pool_bins": [
+        0,
+        8,
+        16
+      ],
+      "color": true,
+      "previous_white": true,
+      "steps": 24000
+    },
+    "both64_opp_long": {
+      "decisions": 64,
+      "pool_bins": [
+        0,
+        16,
+        32
+      ],
+      "color": true,
+      "previous_white": true,
+      "steps": 24000
+    }
+  }
+}

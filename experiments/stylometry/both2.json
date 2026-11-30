@@ -1,0 +1,212 @@
+{
+  "seed": 20261111,
+  "source_db": "experiments/strength/results/first/data.sqlite",
+  "held_out": {
+    "validation": {
+      "plan": "experiments/stylometry/results/big1/plan.json",
+      "key": "validation"
+    },
+    "final": {
+      "plan": "experiments/stylometry/results/scale400/plan.json",
+      "key": "players"
+    }
+  },
+  "exclude_manifests": [
+    "experiments/stylometry/results/pilot1/manifest.json",
+    "experiments/stylometry/results/action_pilot1/manifest.json"
+  ],
+  "output_dir": "experiments/stylometry/results/both2",
+  "candidate_games": 10,
+  "question_sizes": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "min_train_games": 4,
+  "max_decisions": 128,
+  "fallback_rules": "chinese",
+  "chunk_games": 4000,
+  "workers": 12,
+  "device": "cuda",
+  "select_method": "knn2+centroid",
+  "defaults": {
+    "width": 128,
+    "heads": 4,
+    "layers": 2,
+    "embedding": 128,
+    "dropout": 0.1,
+    "players_per_batch": 64,
+    "games_per_player": 4,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "warmup": 500,
+    "steps": 12000,
+    "validate_every": 1000,
+    "ce_weight": 1.0,
+    "classifier_scale": 16
+  },
+  "arms": {
+    "b128_w256": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 128,
+      "pool_bins": [
+        0,
+        32,
+        64
+      ],
+      "width": 256,
+      "heads": 8,
+      "layers": 4,
+      "steps": 40000
+    },
+    "b128_w256_orig": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 128,
+      "pool_bins": [
+        0,
+        32,
+        64
+      ],
+      "width": 256,
+      "heads": 8,
+      "layers": 4,
+      "steps": 40000,
+      "extra": [
+        "original"
+      ]
+    },
+    "a_b128": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 128,
+      "pool_bins": [
+        0,
+        32,
+        64
+      ],
+      "steps": 24000,
+      "stop_at": 8000
+    },
+    "a_orig": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 64,
+      "pool_bins": [
+        0,
+        16,
+        32
+      ],
+      "steps": 24000,
+      "stop_at": 8000,
+      "extra": [
+        "original"
+      ]
+    },
+    "a_w256": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 64,
+      "pool_bins": [
+        0,
+        16,
+        32
+      ],
+      "steps": 24000,
+      "stop_at": 8000,
+      "width": 256,
+      "heads": 8,
+      "layers": 4
+    },
+    "a_w256_lr5": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 64,
+      "pool_bins": [
+        0,
+        16,
+        32
+      ],
+      "steps": 24000,
+      "stop_at": 8000,
+      "width": 256,
+      "heads": 8,
+      "layers": 4,
+      "learning_rate": 0.0005
+    },
+    "a_base": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 64,
+      "pool_bins": [
+        0,
+        16,
+        32
+      ],
+      "steps": 24000,
+      "stop_at": 8000
+    },
+    "f128o_s0": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 128,
+      "pool_bins": [
+        0,
+        32,
+        64
+      ],
+      "steps": 24000,
+      "extra": [
+        "original"
+      ],
+      "seed": 1000
+    },
+    "f128o_s1": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 128,
+      "pool_bins": [
+        0,
+        32,
+        64
+      ],
+      "steps": 24000,
+      "extra": [
+        "original"
+      ],
+      "seed": 1001
+    },
+    "f128o_s2": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 128,
+      "pool_bins": [
+        0,
+        32,
+        64
+      ],
+      "steps": 24000,
+      "extra": [
+        "original"
+      ],
+      "seed": 1002
+    },
+    "f128o_s3": {
+      "color": true,
+      "previous_white": true,
+      "decisions": 128,
+      "pool_bins": [
+        0,
+        32,
+        64
+      ],
+      "steps": 24000,
+      "extra": [
+        "original"
+      ],
+      "seed": 1003
+    }
+  }
+}

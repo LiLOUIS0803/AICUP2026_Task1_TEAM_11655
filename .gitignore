@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# competition data, external tools and everything the pipeline writes (Release zips unpack into results/)
+training/
+task1/
+tools/
+experiments/**/results/

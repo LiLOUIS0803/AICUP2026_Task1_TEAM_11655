@@ -1,0 +1,17 @@
+{
+  "seed": 20261102,
+  "source_db": "experiments/strength/results/first/data.sqlite",
+  "exclude_manifests": ["experiments/stylometry/results/pilot1/manifest.json", "experiments/stylometry/results/action_pilot1/manifest.json"],
+  "checkpoint": "experiments/stylometry/results/pretrained1/arms/actions_stage/best.pt",
+  "output_dir": "experiments/stylometry/results/scale400",
+  "players_per_rank": 40,
+  "reference_games": 100,
+  "query_games": [5, 10, 15, 20],
+  "reference_comparison": [8, 100],
+  "candidate_comparison": [8, 50, 100, 200, 400],
+  "stage_starts": [0, 32, 64],
+  "decisions_per_stage": 4,
+  "fallback_rules": "chinese",
+  "workers": 4,
+  "device": "cuda"
+}

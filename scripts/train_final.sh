@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step 3 (GPU): the 12 player-identification models of the final submission, trained from random initialisation
-# (--scratch; --init only supplies the architecture of the earlier both-colour model both64_opp_long).
+# (--scratch; --init only supplies the architecture, see scripts/make_init.py).
 #   q7 = qh128_s0-4 (128 own moves, seeds 30-34) + qh64_s0-1 (64 own moves, seeds 20-21)
 #   q5 = qh128_s5-9 (seeds 35-39)
 # Each model: 30,000 steps, 128 players x 4 games per step, AdamW lr 1e-3, warmup 500, cosine decay; about 6.5 MB.
@@ -12,6 +12,7 @@ L=experiments/stylometry/results/both2
 I=experiments/stylometry/results/both1/arms/both64_opp_long/best.pt
 export SE_MMAP=1
 mkdir -p $L/logs
+$PY scripts/make_init.py   # architecture-only --init file (no trained weights)
 B64='{"players_per_batch": 128, "se_input": "pt+prof", "se_block": 384, "se_dim": 517}'
 B128='{"players_per_batch": 128, "decisions": 128, "pool_bins": [0, 32, 64], "se_input": "pt+prof", "se_block": 384, "se_dim": 517}'
 run() {

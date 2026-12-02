@@ -11,10 +11,7 @@
       "key": "players"
     }
   },
-  "exclude_manifests": [
-    "experiments/stylometry/results/pilot1/manifest.json",
-    "experiments/stylometry/results/action_pilot1/manifest.json"
-  ],
+  "exclude_manifests": [],
   "output_dir": "experiments/stylometry/results/both2",
   "candidate_games": 10,
   "question_sizes": [
